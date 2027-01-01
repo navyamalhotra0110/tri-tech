@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration Portal — TRI-TECH 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/registration.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-root="" data-site="portal" data-page="registration">
+  <div id="navbar-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Registration</span></div>
+        <span class="section-eyebrow">Official Registration Portal</span>
+        <h1>Hackathon Registration</h1>
+        <p>Select your competition track and complete the registration form. Team-size requirements, fee schedules, and accommodation options follow each host institution's rules independently.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="reg-layout">
+          <div class="glass-card no-lift" id="registration-wizard-card">
+            <div class="stepper" role="tablist" aria-label="Registration Steps">
+              <div class="step-indicator active" data-step="1"><span class="step-num">1</span><span class="step-label">Event</span></div>
+              <div class="step-indicator" data-step="2"><span class="step-num">2</span><span class="step-label">Team</span></div>
+              <div class="step-indicator" data-step="3"><span class="step-num">3</span><span class="step-label">Leader</span></div>
+              <div class="step-indicator" data-step="4"><span class="step-num">4</span><span class="step-label">Members</span></div>
+              <div class="step-indicator" data-step="5"><span class="step-num">5</span><span class="step-label">Documents</span></div>
+              <div class="step-indicator" data-step="6"><span class="step-num">6</span><span class="step-label">Fee Summary</span></div>
+              <div class="step-indicator" data-step="7"><span class="step-num">7</span><span class="step-label">Review</span></div>
+            </div>
+
+            <form id="registration-form" novalidate>
+              <!-- STEP 1: EVENT SELECTION -->
+              <div class="form-step active" data-step="1">
+                <div class="form-section-head">
+                  <h3>1. Event Selection</h3>
+                  <p>Choose one of the three independent TRI-TECH 2027 hackathons. Event dates, venue, team-size rules, and fee policies update automatically.</p>
+                </div>
+
+                <div class="event-select-grid mb-6">
+                  <label class="event-option">
+                    <input type="radio" name="eventId" value="aiml" />
+                    <div class="event-option-card">
+                      <span class="status-pill status-accent">30 Jan 2027</span>
+                      <h4>AI/ML Hackathon</h4>
+                      <p>IIT Roorkee</p>
+                    </div>
+                  </label>
+                  <label class="event-option">
+                    <input type="radio" name="eventId" value="cybersecurity" checked />
+                    <div class="event-option-card">
+                      <span class="status-pill status-accent">31 Jan – 1 Feb 2027</span>
+                      <h4>Cybersecurity Hackathon</h4>
+                      <p>Doon University, Dehradun</p>
+                    </div>
+                  </label>
+                  <label class="event-option">
+                    <input type="radio" name="eventId" value="datascience" />
+                    <div class="event-option-card">
+                      <span class="status-pill status-accent">1–2 Feb 2027</span>
+                      <h4>Data Science Hackathon</h4>
+                      <p>NIT Uttarakhand</p>
+                    </div>
+                  </label>
+                </div>
+
+                <div class="event-preview-box" id="selected-event-preview"></div>
+              </div>
+
+              <!-- STEP 2: TEAM & INSTITUTION INFORMATION -->
+              <div class="form-step" data-step="2">
+                <div class="form-section-head">
+                  <h3>2. Team &amp; Institution Details</h3>
+                  <p>Enter your team identity and representing institution details.</p>
+                </div>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="teamName">Team Name <span class="req">*</span></label>
+                    <input type="text" class="form-control" id="teamName" required minlength="2" maxlength="60" placeholder="Enter your team name" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="teamSize">Team Size Policy</label>
+                    <input type="text" class="form-control" id="teamSize" value="4 Participants" readonly />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="teamCollege">Institution / College <span class="req">*</span></label>
+                    <input type="text" class="form-control" id="teamCollege" required placeholder="College or university name" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="teamState">State / UT <span class="req">*</span></label>
+                    <input type="text" class="form-control" id="teamState" required placeholder="e.g., Uttarakhand" />
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="teamType">Participation Category <span class="req">*</span></label>
+                    <select class="form-control" id="teamType" required>
+                      <option value="">Select category</option>
+                      <option value="Inter-College">Inter-College Team</option>
+                      <option value="Intra-College">Intra-College Team</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 3: TEAM LEADER INFORMATION -->
+              <div class="form-step" data-step="3">
+                <div class="form-section-head">
+                  <h3>3. Team Leader Information</h3>
+                  <p>Primary contact person for check-in, verification, and event communications.</p>
+                </div>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="m1_name">Full Legal Name <span class="req">*</span></label>
+                    <input type="text" class="form-control" id="m1_name" required placeholder="Full legal name" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="m1_email">Email Address <span class="req">*</span></label>
+                    <input type="email" class="form-control" id="m1_email" required placeholder="leader@college.edu" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="m1_mobile">Phone Number <span class="req">*</span></label>
+                    <input type="tel" class="form-control" id="m1_mobile" required pattern="[0-9+\-\s]{10,15}" placeholder="+91 98XXXXXXXX" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="m1_college">College / Institution <span class="req">*</span></label>
+                    <input type="text" class="form-control" id="m1_college" required placeholder="Institution name" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="m1_idNumber">College ID / Roll Number <span class="req">*</span></label>
+                    <input type="text" class="form-control" id="m1_idNumber" required placeholder="Valid college ID reference" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="m1_course">Course <span class="req">*</span></label>
+                    <input type="text" class="form-control" id="m1_course" required placeholder="e.g., B.Tech, BCA, MCA" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="m1_branch">Branch / Specialisation <span class="req">*</span></label>
+                    <input type="text" class="form-control" id="m1_branch" required placeholder="e.g., CSE, AI/ML, DS" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="m1_year">Year of Study <span class="req">*</span></label>
+                    <select class="form-control" id="m1_year" required>
+                      <option value="">Select year</option>
+                      <option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>5th Year / PG</option>
+                    </select>
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="m1_emergency">Emergency Contact Number <span class="req">*</span></label>
+                    <input type="tel" class="form-control" id="m1_emergency" required pattern="[0-9+\-\s]{10,15}" placeholder="Parent / Guardian phone number" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 4: PARTICIPANT INFORMATION (EVENT-DEPENDENT) -->
+              <div class="form-step" data-step="4">
+                <div class="form-section-head">
+                  <h3 id="members-step-title">4. Participant Information</h3>
+                  <p id="members-step-desc">Enter details for additional team members according to the selected event's policy.</p>
+                </div>
+                <div id="members-policy-notice" class="notice-box mb-4 hidden">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <div id="members-policy-notice-text"></div>
+                </div>
+                <div id="participants-mount"></div>
+                <div id="dynamic-member-controls" class="mt-4 hidden">
+                  <button type="button" class="btn btn-outline" id="add-member-btn"><i class="fa-solid fa-user-plus"></i> Add Team Member</button>
+                  <span class="form-hint" style="margin-left:10px;">Optional — add co-participants registered with your team.</span>
+                </div>
+              </div>
+
+              <!-- STEP 5: DOCUMENT UPLOADS & ACCOMMODATION -->
+              <div class="form-step" data-step="5">
+                <div class="form-section-head">
+                  <h3>5. Document Uploads &amp; Preferences</h3>
+                  <p>Upload the Team Leader's passport-size photograph and digital signature (JPG, PNG, or WEBP · max 5 MB each).</p>
+                </div>
+
+                <div class="grid-2 gap-6 mb-6">
+                  <div>
+                    <label class="form-label mb-2" style="display:block;">Team Leader Photograph <span class="req">*</span></label>
+                    <label class="upload-box" for="leaderPhotoInput">
+                      <input type="file" id="leaderPhotoInput" accept="image/png,image/jpeg,image/webp" />
+                      <img id="leaderPhotoPreview" class="upload-preview photo hidden" alt="Team Leader Photo Preview" />
+                      <div id="leaderPhotoPlaceholder">
+                        <i class="fa-solid fa-user-tie text-cyan" style="font-size:2rem;margin-bottom:8px;"></i>
+                        <div class="text-sm" style="color:var(--navy-900);"><strong>Select Passport Photograph</strong></div>
+                        <div class="text-xs text-muted mt-1">JPG, PNG, or WEBP · max 5 MB</div>
+                      </div>
+                    </label>
+                    <div id="leaderPhotoStatus" class="text-xs text-muted mt-2">Status: Not uploaded yet</div>
+                  </div>
+                  <div>
+                    <label class="form-label mb-2" style="display:block;">Team Leader Digital Signature <span class="req">*</span></label>
+                    <label class="upload-box" for="leaderSignatureInput">
+                      <input type="file" id="leaderSignatureInput" accept="image/png,image/jpeg,image/webp" />
+                      <img id="leaderSignaturePreview" class="upload-preview sig hidden" alt="Team Leader Signature Preview" />
+                      <div id="leaderSignaturePlaceholder">
+                        <i class="fa-solid fa-signature text-cyan" style="font-size:2rem;margin-bottom:8px;"></i>
+                        <div class="text-sm" style="color:var(--navy-900);"><strong>Select Digital Signature</strong></div>
+                        <div class="text-xs text-muted mt-1">PNG or JPG on white background · max 5 MB</div>
+                      </div>
+                    </label>
+                    <div id="leaderSignatureStatus" class="text-xs text-muted mt-2">Status: Not uploaded yet</div>
+                  </div>
+                </div>
+
+                <!-- Doon University Hostel Panel (STRICTLY Cybersecurity only) -->
+                <div id="doon-hostel-section">
+                  <div class="form-section-head" style="margin-top:8px;">
+                    <h4 style="color:var(--navy-900);font-size:1.05rem;">Doon University Hostel Accommodation (Cybersecurity Only)</h4>
+                    <p>₹1,000 per participant for 31 January – 1 February 2027, including mess. Top 10 selected teams receive complimentary hostel extension for 1–2 February. Hostel allocation details will be emailed one week before the event.</p>
+                  </div>
+                  <div class="choice-grid">
+                    <label class="choice-card">
+                      <input type="radio" name="needsHostel" value="yes" checked />
+                      <div class="choice-card-inner">
+                        <h4 style="color:var(--navy-900);">Hostel Required</h4>
+                        <p class="text-sm text-muted mt-1">₹1,000 / person · ₹4,000 for 4 members</p>
+                      </div>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="needsHostel" value="no" />
+                      <div class="choice-card-inner">
+                        <h4 style="color:var(--navy-900);">No Hostel Required</h4>
+                        <p class="text-sm text-muted mt-1">₹0 accommodation charge</p>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <div id="other-event-hostel-note" class="notice-box hidden">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <div id="other-event-hostel-text">Accommodation guidelines are issued separately by the selected host institution.</div>
+                </div>
+              </div>
+
+              <!-- STEP 6: FEE SUMMARY -->
+              <div class="form-step" data-step="6">
+                <div class="form-section-head">
+                  <h3>6. Fee Summary</h3>
+                  <p>Review the fee structure applicable strictly to the selected hackathon.</p>
+                </div>
+                <div class="table-wrap mb-4">
+                  <table class="data-table">
+                    <thead><tr><th>Participant</th><th>Registration Fee</th><th>Applicable Tax</th><th>Hostel Fee</th><th>Total</th></tr></thead>
+                    <tbody id="fee-breakdown-body"></tbody>
+                    <tfoot>
+                      <tr style="background:var(--slate-100);">
+                        <td><strong id="fee-footer-label">Team Total</strong></td>
+                        <td id="fee-total-reg">—</td>
+                        <td id="fee-total-tax">—</td>
+                        <td id="fee-total-hostel">—</td>
+                        <td><strong id="fee-grand-total" class="text-cyan">—</strong></td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+                <div class="notice-box">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <div class="text-sm" id="fee-tax-note">Review your event-specific fee summary before moving to final review.</div>
+                </div>
+              </div>
+
+              <!-- STEP 7: FINAL REVIEW -->
+              <div class="form-step" data-step="7">
+                <div class="form-section-head">
+                  <h3>7. Review Registration</h3>
+                  <p>Verify all entered information carefully before proceeding. Select Edit on any section to make corrections.</p>
+                </div>
+                <div id="review-summary-mount"></div>
+
+                <div class="form-group mt-6 mb-3">
+                  <label class="flex items-center gap-3 text-sm" style="cursor:pointer;">
+                    <input type="checkbox" id="agreePrivacy" style="width:17px;height:17px;accent-color:var(--accent);" />
+                    <span>I consent to my team's details and uploaded documents being used for generating my TRI-TECH 2027 registration record and acknowledgement PDF.</span>
+                  </label>
+                </div>
+                <div class="form-group">
+                  <label class="flex items-center gap-3 text-sm" style="cursor:pointer;">
+                    <input type="checkbox" id="agreeTerms" style="width:17px;height:17px;accent-color:var(--accent);" />
+                    <span>I accept the <a href="faq.html#policies" target="_blank" class="text-cyan" style="text-decoration:underline;">Terms, Code of Conduct &amp; Academic Integrity</a> policies for TRI-TECH 2027.</span>
+                  </label>
+                </div>
+                <span class="field-error hidden" id="agree-error">Please accept both declarations before proceeding.</span>
+              </div>
+
+              <div class="step-nav">
+                <button type="button" class="btn btn-outline" id="prev-step-btn"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <button type="button" class="btn btn-primary" id="next-step-btn">Save and Continue <i class="fa-solid fa-arrow-right"></i></button>
+                <button type="submit" class="btn btn-primary btn-lg hidden" id="proceed-payment-btn">Proceed to Payment <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="summary-sidebar">
+            <div class="glass-card no-lift">
+              <div class="flex justify-between items-center mb-3" style="padding-bottom:10px;border-bottom:1px solid var(--slate-200);">
+                <span class="font-mono text-xs" style="color:var(--navy-900);text-transform:uppercase;letter-spacing:0.08em;font-weight:700;">Registration Summary</span>
+                <span class="status-pill status-accent" id="sb-status">In Progress</span>
+              </div>
+              <div class="summary-row"><span class="text-muted">Event</span><strong id="sb-event">Cybersecurity</strong></div>
+              <div class="summary-row"><span class="text-muted">Institution</span><strong id="sb-venue" style="text-align:right;font-size:0.82rem;">Doon University</strong></div>
+              <div class="summary-row"><span class="text-muted">Participants</span><strong id="sb-count">4</strong></div>
+              <div class="summary-row"><span class="text-muted">Registration</span><strong id="sb-reg">₹796</strong></div>
+              <div class="summary-row"><span class="text-muted">Hostel</span><strong id="sb-hostel">₹4,000</strong></div>
+              <div class="summary-row"><span class="text-muted" id="sb-tax-label">Applicable Tax (0%)</span><strong id="sb-tax">₹0</strong></div>
+              <div class="summary-total">
+                <span>Payable</span>
+                <span id="sb-total">₹4,796</span>
+              </div>
+              <p class="text-xs text-muted mt-3">All fees, team-size policies, and accommodation rules apply strictly to the selected hackathon.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-mount"></div>
+  <script src="js/storage.js"></script>
+  <script src="js/event-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/registration.js"></script>
+</body>
+</html>

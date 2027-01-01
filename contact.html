@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact / Enquiry — TRI-TECH 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/registration.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-root="" data-site="portal" data-page="contact">
+  <div id="navbar-mount"></div>
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Contact / Enquiry</span></div>
+        <span class="section-eyebrow">Organising Desk</span>
+        <h1>Contact &amp; <span class="gradient-text">Enquiry</span></h1>
+        <p>Reach out regarding TRI-TECH 2027, individual hackathons, registration, venues, or sponsorship partnerships.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-2 gap-6 items-start">
+          <div class="glass-card">
+            <h3 class="mb-4">Organising Team Information</h3>
+            <ul class="check-list mb-6">
+              <li><i class="fa-solid fa-building-columns"></i> <span><strong>Organising Unit:</strong> Tech Innovation Club, Doon University</span></li>
+              <li><i class="fa-regular fa-calendar"></i> <span><strong>Event Dates:</strong> 30 January – 2 February 2027</span></li>
+              <li><i class="fa-solid fa-location-dot"></i> <span><strong>AI/ML Venue:</strong> IIT Roorkee (30 January 2027)</span></li>
+              <li><i class="fa-solid fa-shield-halved"></i> <span><strong>Cybersecurity Venue:</strong> Doon University, Dehradun (31 Jan – 1 Feb 2027)</span></li>
+              <li><i class="fa-solid fa-chart-line"></i> <span><strong>Data Science Venue:</strong> NIT Uttarakhand (1–2 February 2027)</span></li>
+            </ul>
+            <p class="text-xs text-muted">For event-specific queries, choose the matching hackathon in the enquiry dropdown or visit that event's dedicated Contact page.</p>
+          </div>
+
+          <div class="glass-card">
+            <h3 class="mb-4">General Enquiry Form</h3>
+            <form id="contact-enquiry-form">
+              <div class="form-group mb-3">
+                <label class="form-label" for="ct-event">Select Event</label>
+                <select id="ct-event" class="form-control" required>
+                  <option value="General TRI-TECH 2027">General TRI-TECH 2027</option>
+                  <option value="AI/ML Hackathon — IIT Roorkee">AI/ML Hackathon — IIT Roorkee</option>
+                  <option value="Cybersecurity Hackathon — Doon University">Cybersecurity Hackathon — Doon University</option>
+                  <option value="Data Science Hackathon — NIT Uttarakhand">Data Science Hackathon — NIT Uttarakhand</option>
+                  <option value="Grand Finale & Sponsorship">Grand Finale &amp; Sponsorship</option>
+                </select>
+              </div>
+              <div class="form-grid mb-3">
+                <div class="form-group">
+                  <label class="form-label" for="ct-name">Name</label>
+                  <input type="text" id="ct-name" class="form-control" required placeholder="Full name" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ct-email">Email</label>
+                  <input type="email" id="ct-email" class="form-control" required placeholder="you@college.edu" />
+                </div>
+              </div>
+              <div class="form-group mb-3">
+                <label class="form-label" for="ct-subject">Subject</label>
+                <input type="text" id="ct-subject" class="form-control" required placeholder="Brief subject" />
+              </div>
+              <div class="form-group mb-4">
+                <label class="form-label" for="ct-message">Message</label>
+                <textarea id="ct-message" class="form-control" rows="4" required placeholder="Write your enquiry..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary w-full">Submit Enquiry</button>
+              <p id="ct-feedback" class="text-sm text-emerald mt-3 hidden"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="footer-mount"></div>
+  <script src="js/storage.js"></script>
+  <script src="js/event-data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('contact-enquiry-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var fb = document.getElementById('ct-feedback');
+      fb.textContent = 'Your enquiry has been recorded. Please allow time for the organising desk to follow up.';
+      fb.className = 'text-sm text-muted mt-3';
+      fb.classList.remove('hidden');
+      window.TriTechUI.showToast('Enquiry recorded.', 'success');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

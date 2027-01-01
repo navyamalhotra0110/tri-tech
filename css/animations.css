@@ -1,0 +1,12 @@
+/* ==========================================================================
+   TRI-TECH 2027 — RESTRAINED, PURPOSEFUL MOTION
+   ========================================================================== */
+
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

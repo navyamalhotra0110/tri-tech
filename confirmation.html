@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration Acknowledgement — TRI-TECH 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/registration.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-root="" data-site="portal" data-page="confirmation">
+  <div id="navbar-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <a href="registration.html">Registration</a> <span>/</span> <span>Acknowledgement</span></div>
+        <span class="status-pill status-gold mb-3" id="cf-status-pill">VERIFICATION PENDING</span>
+        <h1 id="cf-heading">Registration Acknowledgement</h1>
+        <p id="cf-subtitle">Your registration details and payment reference have been recorded. Final payment confirmation is completed by the organising team.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="confirm-missing" class="glass-card no-lift text-center hidden" style="max-width:640px;margin:0 auto;">
+          <h3 class="mb-2">No Registration Record Found</h3>
+          <p class="text-muted mb-6">Complete the registration form first to view your registration reference and acknowledgement PDF.</p>
+          <a href="registration.html" class="btn btn-primary">Go to Registration</a>
+        </div>
+
+        <div id="confirm-content" style="max-width:920px;margin:0 auto;">
+          <div class="glass-card no-lift mb-6">
+            <div class="confirm-meta-grid">
+              <div class="confirm-meta-item"><small>Registration ID</small><strong class="font-mono text-cyan" id="cf-reg-id">—</strong></div>
+              <div class="confirm-meta-item"><small>Team ID</small><strong class="font-mono" id="cf-team-id">—</strong></div>
+              <div class="confirm-meta-item"><small>Team Name</small><strong id="cf-team-name">—</strong></div>
+              <div class="confirm-meta-item"><small>Selected Event</small><strong id="cf-event">—</strong></div>
+              <div class="confirm-meta-item"><small>Amount</small><strong id="cf-amount">—</strong></div>
+              <div class="confirm-meta-item"><small>Transaction UTR / Ref</small><strong class="font-mono" id="cf-utr">—</strong></div>
+            </div>
+
+            <!-- Gate PDF download until payment screenshot & UTR are submitted for paid tracks -->
+            <div id="cf-pdf-gate" class="hidden mt-6 pt-4 text-center" style="border-top:1px solid var(--slate-200);">
+              <div class="notice-box warning mb-4" style="text-align:left;">
+                <i class="fa-solid fa-clock"></i>
+                <div>
+                  <strong>Payment Proof Required:</strong> Upload your payment screenshot and transaction UTR number on the payment page to unlock your Registration Acknowledgement PDF.
+                </div>
+              </div>
+              <a href="payment.html" class="btn btn-primary btn-lg" id="cf-complete-payment-btn"><i class="fa-solid fa-credit-card"></i> Complete Payment Submission</a>
+            </div>
+
+            <div id="cf-pdf-actions" class="flex flex-wrap justify-center gap-3 mt-6 pt-4" style="border-top:1px solid var(--slate-200);">
+              <button type="button" class="btn btn-primary btn-lg" id="download-pdf-btn"><i class="fa-solid fa-file-arrow-down"></i> Download A4 PDF</button>
+              <button type="button" class="btn btn-outline btn-lg" id="print-pdf-btn"><i class="fa-solid fa-print"></i> Print PDF</button>
+            </div>
+            <div id="pdf-status-text" class="text-center text-xs text-muted font-mono mt-3"></div>
+          </div>
+
+          <div class="notice-box mb-6">
+            <i class="fa-solid fa-id-card"></i>
+            <div>
+              <strong>Entry Instruction:</strong> Please carry a printed copy of your registration acknowledgement and a valid college ID card for event entry verification.
+            </div>
+          </div>
+
+          <div class="notice-box hidden mb-6" id="cf-doon-hostel-notice">
+            <i class="fa-solid fa-bed"></i>
+            <div>
+              <strong>Doon University Cybersecurity Hostel Notice:</strong> Hostel allocation details will be communicated via registered email approximately one week before the event. Top 10 selected teams receive complimentary hostel extension for 1–2 February 2027.
+            </div>
+          </div>
+
+          <div class="glass-card no-lift mb-6">
+            <div class="form-section-head">
+              <h3>Team Snapshot</h3>
+              <p id="cf-payment-note">Payment details submitted — awaiting final reconciliation by the organising team.</p>
+            </div>
+            <div class="grid-2 gap-4 mb-5 items-center">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <img id="cf-photo" src="" alt="Team Leader Photo" style="width:88px;height:110px;object-fit:cover;border-radius:4px;border:1px solid var(--slate-300);background:var(--slate-50);" />
+                <div>
+                  <div class="text-xs text-muted uppercase" style="letter-spacing:0.06em;">Team Leader Photo</div>
+                  <div class="text-sm" style="color:var(--navy-900);" id="cf-leader-name">—</div>
+                  <div class="text-xs text-muted" id="cf-leader-id">—</div>
+                </div>
+              </div>
+              <div>
+                <div class="text-xs text-muted uppercase mb-2" style="letter-spacing:0.06em;">Team Leader Signature</div>
+                <img id="cf-sig" src="" alt="Team Leader Signature" style="max-width:200px;height:62px;object-fit:contain;background:#fff;padding:4px;border-radius:4px;border:1px solid var(--slate-300);" />
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>#</th><th>Name</th><th>Email / Phone</th><th>Institution &amp; Course</th><th>Emergency</th></tr></thead>
+                <tbody id="cf-members-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3">
+            <a href="index.html" class="btn btn-outline">Main Portal</a>
+            <a href="payment.html" class="btn btn-outline" id="cf-payment-link">Review Payment Details</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-mount"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/event-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pdf-logos.js"></script>
+  <script src="js/pdf.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var S = window.TriTechStorage;
+      var regId = new URLSearchParams(window.location.search).get('regId');
+      var record = regId ? S.getRegistrationById(regId) : S.getActiveRegistration();
+      if (!record) {
+        document.getElementById('confirm-missing').classList.remove('hidden');
+        document.getElementById('confirm-content').classList.add('hidden');
+        return;
+      }
+
+      var feePublished = Boolean(record.fees && record.fees.feePublished);
+      var hasProof = Boolean(record.payment && record.payment.utrNumber && record.payment.screenshot);
+      var isVerified = Boolean(record.payment && record.payment.verified === true && record.status === 'REGISTRATION_CONFIRMED');
+      var canDownloadPdf = !feePublished || hasProof || isVerified;
+
+      var pill = document.getElementById('cf-status-pill');
+      if (isVerified) {
+        pill.textContent = 'PAYMENT VERIFIED · CONFIRMED';
+        pill.className = 'status-pill status-success mb-3';
+        document.getElementById('cf-heading').textContent = 'Registration Confirmed';
+      } else if (feePublished && !hasProof) {
+        pill.textContent = 'AWAITING PAYMENT PROOF';
+        pill.className = 'status-pill status-gold mb-3';
+        document.getElementById('cf-heading').textContent = 'Payment Submission Required';
+        document.getElementById('cf-subtitle').textContent = 'Complete payment and upload your screenshot and UTR number to generate your Registration Acknowledgement PDF.';
+        document.getElementById('cf-payment-note').textContent = 'Payment screenshot and UTR reference have not been submitted yet.';
+      } else {
+        pill.textContent = 'PAYMENT SUBMITTED — VERIFICATION PENDING';
+        pill.className = 'status-pill status-gold mb-3';
+        document.getElementById('cf-heading').textContent = 'Registration Acknowledgement';
+      }
+
+      document.getElementById('cf-pdf-gate').classList.toggle('hidden', canDownloadPdf);
+      document.getElementById('cf-pdf-actions').classList.toggle('hidden', !canDownloadPdf);
+      document.getElementById('cf-complete-payment-btn').href = 'payment.html?regId=' + encodeURIComponent(record.registrationId);
+
+      document.getElementById('cf-reg-id').textContent = record.registrationId;
+      document.getElementById('cf-team-id').textContent = record.teamId;
+      document.getElementById('cf-team-name').textContent = record.teamName;
+      document.getElementById('cf-event').textContent = (record.eventSnapshot && record.eventSnapshot.name) ? record.eventSnapshot.name : record.eventId;
+      var shownAmt = (record.payment && record.payment.amountPaid) ? S.formatINR(record.payment.amountPaid) : (feePublished ? S.formatINR(record.fees.grandTotal) : 'Host Desk');
+      document.getElementById('cf-amount').textContent = shownAmt;
+      document.getElementById('cf-utr').textContent = (record.payment && record.payment.utrNumber) ? record.payment.utrNumber : 'Not Submitted';
+      document.getElementById('cf-payment-link').href = 'payment.html?regId=' + encodeURIComponent(record.registrationId);
+
+      if (record.leader) {
+        document.getElementById('cf-leader-name').textContent = record.leader.name || '—';
+        document.getElementById('cf-leader-id').textContent = record.leader.idNumber ? 'College ID: ' + record.leader.idNumber : '';
+      }
+      if (record.eventId === 'cybersecurity') document.getElementById('cf-doon-hostel-notice').classList.remove('hidden');
+      if (record.leaderPhoto) document.getElementById('cf-photo').src = record.leaderPhoto;
+      if (record.leaderSignature) document.getElementById('cf-sig').src = record.leaderSignature;
+
+      if (isVerified) {
+        document.getElementById('cf-payment-note').textContent = 'Payment verified and confirmed.';
+      }
+
+      var esc = S.escapeHtml;
+      document.getElementById('cf-members-body').innerHTML = (record.participants || []).map(function (p, i) {
+        return '<tr><td>' + (p.index || (i + 1)) + '</td><td><strong>' + esc(p.fullName) + '</strong><div class="text-xs text-muted">' + esc(p.role || '') + '</div></td><td>' + esc(p.email) + '<div class="text-xs text-muted">' + esc(p.mobile) + '</div></td><td>' + esc(p.college) + '<div class="text-xs text-muted">' + esc(p.course) + ' · ' + esc(p.branch) + ' (' + esc(p.year) + ')</div></td><td>' + esc(p.emergencyContact) + '</td></tr>';
+      }).join('');
+
+      var st = document.getElementById('pdf-status-text');
+      document.getElementById('download-pdf-btn').addEventListener('click', async function () {
+        if (!canDownloadPdf) return;
+        try {
+          st.textContent = 'Generating A4 PDF...';
+          var res = await window.TriTechPDF.generateRegistrationPDF(record, { download: true });
+          st.textContent = 'Downloaded: ' + res.filename;
+        } catch (err) {
+          st.textContent = err.message || 'PDF generation failed.';
+        }
+      });
+      document.getElementById('print-pdf-btn').addEventListener('click', async function () {
+        if (!canDownloadPdf) return;
+        try {
+          await window.TriTechPDF.printRegistrationPDF(record);
+        } catch (err) {
+          st.textContent = err.message || 'Print preview failed.';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

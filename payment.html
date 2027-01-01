@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment — TRI-TECH 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/registration.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-root="" data-site="portal" data-page="payment">
+  <div id="navbar-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <a href="registration.html">Registration</a> <span>/</span> <span>Payment</span></div>
+        <span class="section-eyebrow" id="pay-hero-pill">Payment Submission</span>
+        <h1>Complete Your Payment</h1>
+        <p>Scan the official QR code, upload your payment screenshot, and enter your transaction UTR number to receive your registration acknowledgement PDF.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="payment-missing-panel" class="glass-card no-lift text-center hidden" style="max-width:640px;margin:0 auto;">
+          <h3 class="mb-2">No Active Registration Found</h3>
+          <p class="text-muted mb-6">Complete the registration form first to view your payable summary and unique registration reference.</p>
+          <a href="registration.html" class="btn btn-primary">Go to Registration</a>
+        </div>
+
+        <div id="payment-content-panel" class="payment-grid">
+          <!-- Left Column: Registration Details & QR -->
+          <div class="glass-card no-lift">
+            <div class="form-section-head">
+              <h3>Registration &amp; Payment Instructions</h3>
+              <p>Confirm your team and event reference before making payment.</p>
+            </div>
+
+            <div class="checkout-summary-box mb-6">
+              <div class="receipt-row"><span>Registration ID</span><strong class="font-mono text-cyan" id="pay-reg-id">—</strong></div>
+              <div class="receipt-row"><span>Team ID</span><strong class="font-mono" id="pay-team-id">—</strong></div>
+              <div class="receipt-row"><span>Event</span><strong id="pay-event">—</strong></div>
+              <div class="receipt-row"><span>Institution / Venue</span><strong id="pay-venue">—</strong></div>
+              <div class="receipt-row"><span>Team Name</span><strong id="pay-team">—</strong></div>
+              <div class="receipt-row"><span>Team Leader</span><strong id="pay-leader">—</strong></div>
+              <div class="receipt-row"><span>Status</span><span class="status-pill status-gold" id="pay-status-badge">Awaiting Payment</span></div>
+            </div>
+
+            <div id="pay-qr-section" class="text-center mb-4">
+              <div class="qr-frame">
+                <img id="payment-qr-img" src="assets/payment-qr/payment-qr.svg" alt="TRI-TECH 2027 Payment QR Code" />
+              </div>
+              <p class="text-xs text-muted">Scan using any UPI app to pay the exact payable amount shown on the right.</p>
+            </div>
+
+            <div class="notice-box" id="pay-instructions-box">
+              <i class="fa-solid fa-circle-info"></i>
+              <div class="text-sm" id="pay-instructions-text">
+                1. Pay the exact total amount shown in the payable summary.<br/>
+                2. Upload a clear screenshot of the completed transaction.<br/>
+                3. Enter the exact 12-digit UTR / reference number and click <strong>Submit Payment Details</strong>.<br/>
+                4. Your acknowledgement PDF will be available immediately after submission while final reconciliation is completed by the organising team.
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Payable Summary & Proof Form -->
+          <div class="glass-card no-lift">
+            <div class="form-section-head">
+              <h3>Payable Summary</h3>
+              <p>Charges apply strictly to the selected hackathon.</p>
+            </div>
+
+            <div class="checkout-summary-box mb-5">
+              <div class="receipt-row"><span>Registration Fee</span><strong id="pay-reg-fee">—</strong></div>
+              <div class="receipt-row"><span>Applicable Tax</span><strong id="pay-tax-fee">—</strong></div>
+              <div class="receipt-row" id="pay-hostel-row"><span>Hostel (Cybersecurity Only)</span><strong id="pay-hostel-fee">—</strong></div>
+              <div class="summary-total"><span>Total Amount Payable</span><span id="pay-total-amount">—</span></div>
+            </div>
+
+            <div class="pay-status-timeline" id="pay-step-pills" aria-label="Payment steps">
+              <span class="pay-step-pill active" data-st="awaiting">1. Pay via QR</span>
+              <span class="pay-step-pill" data-st="initiated">2. Upload Proof</span>
+              <span class="pay-step-pill" data-st="pending">3. Pending Confirmation</span>
+              <span class="pay-step-pill" data-st="terminal">4. Download PDF</span>
+            </div>
+
+            <form id="payment-form" novalidate>
+              <div class="form-group mb-4">
+                <label class="form-label" for="paymentScreenshot">Payment Screenshot <span class="req">*</span></label>
+                <label class="upload-box" for="paymentScreenshot" style="min-height:150px;">
+                  <input type="file" id="paymentScreenshot" accept="image/png,image/jpeg,image/webp" />
+                  <img id="screenshotPreview" class="upload-preview hidden" alt="Payment Screenshot Preview" />
+                  <div id="screenshotPlaceholder">
+                    <i class="fa-solid fa-cloud-arrow-up text-cyan" style="font-size:1.85rem;margin-bottom:6px;"></i>
+                    <div class="text-sm" style="color:var(--navy-900);"><strong>Upload Payment Screenshot</strong></div>
+                    <div class="text-xs text-muted mt-1">JPG, PNG, or WEBP · max 5 MB</div>
+                  </div>
+                </label>
+                <div id="screenshotStatus" class="text-xs text-muted mt-1">No file selected</div>
+              </div>
+
+              <div class="form-grid mb-4">
+                <div class="form-group full">
+                  <label class="form-label" for="utrNumber">Transaction UTR / Reference Number <span class="req">*</span></label>
+                  <input type="text" class="form-control font-mono" id="utrNumber" required minlength="6" maxlength="40" placeholder="Enter your transaction UTR / reference number" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="paymentDate">Payment Date <span class="req">*</span></label>
+                  <input type="date" class="form-control" id="paymentDate" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="amountPaid">Amount Paid (₹) <span class="req">*</span></label>
+                  <input type="number" class="form-control" id="amountPaid" required min="1" step="0.01" />
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-3">
+                <button type="submit" class="btn btn-primary btn-lg" style="flex:1;" id="submit-payment-btn">
+                  <i class="fa-solid fa-paper-plane"></i> Submit Payment Details
+                </button>
+                <button type="button" class="btn btn-outline btn-lg" id="cancel-payment-btn">Cancel</button>
+              </div>
+
+              <div class="mt-4 pt-3 hidden" style="border-top:1px solid var(--slate-200);" id="unpriced-track-cta">
+                <p class="text-xs text-muted mb-2">Registration fees for this hackathon are handled directly by the host institution desk.</p>
+                <a href="confirmation.html" class="btn btn-outline btn-sm" id="skip-to-ack-btn">Continue to Registration Acknowledgement</a>
+              </div>
+            </form>
+
+            <!-- Post-Submission Result Panel (PDF Download Appears ONLY Here After Submit) -->
+            <div class="pay-state-card mt-5 hidden" id="pay-state-panel" role="status" aria-live="polite">
+              <div class="flex justify-between items-center gap-2 mb-2 flex-wrap">
+                <h4 id="pay-state-title" style="color:var(--navy-900);margin:0;">Payment Details Submitted</h4>
+                <span class="status-pill status-gold" id="pay-state-chip">Verification Pending</span>
+              </div>
+              <p class="text-sm text-muted mb-3" id="pay-state-msg"></p>
+              <div class="checkout-summary-box mb-4 hidden" id="pay-receipt-box">
+                <div class="receipt-row"><span>Registration ID</span><strong class="font-mono" id="rcpt-reg-id">—</strong></div>
+                <div class="receipt-row"><span>UTR / Reference Number</span><strong class="font-mono" id="rcpt-utr">—</strong></div>
+                <div class="receipt-row"><span>Submitted Amount</span><strong id="rcpt-amount">—</strong></div>
+                <div class="receipt-row"><span>Event</span><strong id="rcpt-event">—</strong></div>
+                <div class="receipt-row"><span>Submitted On</span><strong id="rcpt-time">—</strong></div>
+                <div class="receipt-row"><span>Payment Status</span><strong id="rcpt-status" style="color:#92400E;">Pending Verification</strong></div>
+              </div>
+              <div class="flex flex-wrap gap-3" id="pay-state-actions">
+                <a href="confirmation.html" class="btn btn-primary btn-lg" id="open-confirmation-btn"><i class="fa-solid fa-file-arrow-down"></i> Download Acknowledgement PDF</a>
+                <button type="button" class="btn btn-outline" id="retry-payment-btn">Update Proof</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5-Second Processing Overlay -->
+  <div class="pay-overlay hidden" id="pay-processing-overlay" role="dialog" aria-modal="true" aria-labelledby="pay-overlay-title">
+    <div class="pay-overlay-card">
+      <div class="pay-spinner" aria-hidden="true"></div>
+      <h3 id="pay-overlay-title">Processing Payment Submission...</h3>
+      <p class="pay-overlay-step" id="pay-overlay-step">Uploading payment screenshot and UTR reference...</p>
+      <div class="pay-overlay-progress">
+        <div class="pay-overlay-progress-fill" id="pay-overlay-bar"></div>
+      </div>
+      <div class="pay-overlay-note">Please do not close or refresh this window.</div>
+    </div>
+  </div>
+
+  <div id="footer-mount"></div>
+  <script src="js/storage.js"></script>
+  <script src="js/event-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/payment.js"></script>
+</body>
+</html>

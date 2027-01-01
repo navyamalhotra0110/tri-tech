@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schedule — TRI-TECH 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-root="" data-site="portal" data-page="schedule">
+  <div id="navbar-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Schedule</span></div>
+        <span class="section-eyebrow"><i class="fa-regular fa-calendar-days"></i> 30 Jan – 2 Feb 2027</span>
+        <h1>Event <span class="gradient-text">Timeline</span></h1>
+        <p>Filter the four-day TRI-TECH 2027 schedule across AI/ML, Cybersecurity (24 Hours), Data Science, and the Grand Finale.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="tabs-bar">
+          <button class="tab-btn active" data-schedule-filter="all">All Sessions</button>
+          <button class="tab-btn" data-schedule-filter="aiml">Day 1 — AI/ML</button>
+          <button class="tab-btn" data-schedule-filter="cybersecurity">31 Jan – 1 Feb — Cybersecurity</button>
+          <button class="tab-btn" data-schedule-filter="datascience">Day 3 — Data Science</button>
+          <button class="tab-btn" data-schedule-filter="finale">Grand Finale</button>
+        </div>
+
+        <div class="table-wrap mb-8">
+          <table class="data-table">
+            <thead>
+              <tr><th>Day / Date</th><th>Time Window</th><th>Activity / Round</th><th>Venue</th><th>Status</th></tr>
+            </thead>
+            <tbody id="dynamic-schedule-body"></tbody>
+          </table>
+        </div>
+
+        <div class="section-header" style="margin-top:64px;">
+          <span class="section-eyebrow">Visual Roadmap</span>
+          <h2 class="section-title">Four-Day <span class="gradient-text">Flow</span></h2>
+        </div>
+
+        <div class="timeline" style="max-width:900px;margin:0 auto;">
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="glass-card">
+              <div class="timeline-header">
+                <h3>Day 1 — AI/ML Innovation Track</h3>
+                <span class="timeline-time">30 January 2027</span>
+              </div>
+              <p class="text-sm text-muted">Official venue: IIT Roorkee. Opening ceremony, AI/ML problem statements, sprint, mentorship, and evaluations.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="glass-card no-lift">
+              <div class="timeline-header">
+                <h3>Cybersecurity 24-Hour Hackathon</h3>
+                <span class="timeline-time">31 Jan, 10 AM – 1 Feb, 10 AM</span>
+              </div>
+              <p class="text-sm text-muted">Venue: Doon University, Dehradun. Five rounds: Cyber Recon, Break the Web, Digital Forensics, Blue Team: Defend the Grid, and Build the Shield. Top 10 teams qualify for the 1–2 Feb showcase.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="glass-card">
+              <div class="timeline-header">
+                <h3>Day 3 — Data Science &amp; Top 10 Final Showcase</h3>
+                <span class="timeline-time">1–2 February 2027</span>
+              </div>
+              <p class="text-sm text-muted">Official venue: NIT Uttarakhand. Data Science challenge sprints alongside final presentations and live demos for Top 10 Cybersecurity finalists.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot purple"></span>
+            <div class="glass-card purple-accent">
+              <div class="timeline-header">
+                <h3>Grand Finale &amp; DJ Night</h3>
+                <span class="timeline-time">2 February 2027 · Evening</span>
+              </div>
+              <p class="text-sm text-muted mb-3">The grand closing celebration bringing together all three tracks for recognition, networking, and celebration.</p>
+              <div class="track-tags" style="margin-bottom:0;">
+                <span class="tag-chip">Award Ceremony</span>
+                <span class="tag-chip">Winners (All 3 Tracks)</span>
+                <span class="tag-chip">Prize Distribution</span>
+                <span class="tag-chip">Certificates &amp; Trophies</span>
+                <span class="tag-chip">Group Photographs</span>
+                <span class="tag-chip">DJ Night</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-mount"></div>
+  <script src="js/storage.js"></script>
+  <script src="js/event-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+

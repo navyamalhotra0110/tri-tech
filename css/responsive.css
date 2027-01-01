@@ -1,0 +1,191 @@
+/* ==========================================================================
+   TRI-TECH 2027 — RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .hero-visual-panel {
+    max-width: 460px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .grid-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .reg-layout,
+  .payment-grid {
+    grid-template-columns: 1fr;
+  }
+  .summary-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 992px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: calc(var(--banner-height) + var(--nav-height));
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 16px 24px 24px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+    max-height: calc(100vh - var(--banner-height) - var(--nav-height));
+    overflow-y: auto;
+    transform: translateY(-10px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: all 0.2s ease;
+  }
+
+  .nav-links.open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .nav-link {
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 0.96rem;
+  }
+
+  .nav-dropdown-menu {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    min-width: 0;
+    box-shadow: none;
+    border: 1px solid rgba(0, 229, 255, 0.14);
+    background: rgba(0, 229, 255, 0.04);
+    margin: 4px 0 6px 8px;
+    display: none;
+  }
+
+  .nav-dropdown.open .nav-dropdown-menu {
+    display: block;
+    transform: none;
+  }
+
+  .nav-actions .btn-outline {
+    display: none;
+  }
+
+  .grid-4,
+  .stats-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-3,
+  .event-select-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stepper {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --banner-height: 54px;
+  }
+  .urgency-ribbon {
+    font-size: 0.7rem;
+    gap: 6px;
+    padding: 5px 10px;
+  }
+  .urgency-ribbon .rib-sep {
+    display: none;
+  }
+  .section {
+    padding: 68px 0;
+  }
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .grid-5,
+  .stats-strip,
+  .form-grid,
+  .event-select-grid,
+  .choice-grid,
+  .confirm-meta-grid,
+  .round-card {
+    grid-template-columns: 1fr;
+  }
+
+  .countdown-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-banner {
+    padding: 36px 22px;
+  }
+
+  .glass-card {
+    padding: 22px;
+  }
+
+  .stepper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .step-nav {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .step-nav .btn {
+    width: 100%;
+  }
+
+  .hero-cta .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+  .brand-sub {
+    display: none;
+  }
+  .nav-actions .btn-primary {
+    padding: 8px 12px;
+    font-size: 0.78rem;
+  }
+  .timeline {
+    padding-left: 26px;
+  }
+  .timeline-dot {
+    left: -26px;
+    width: 18px;
+    height: 18px;
+  }
+  .timeline::before {
+    left: 8px;
+  }
+}
